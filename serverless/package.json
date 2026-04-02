@@ -1,0 +1,19 @@
+{
+  "name": "habit-tracker-api",
+  "version": "1.0.0",
+  "description": "Serverless API for habit tracker",
+  "main": "src/handlers/**/*.js",
+  "scripts": {
+    "deploy": "serverless deploy",
+    "offline": "serverless offline"
+  },
+  "dependencies": {
+    "pg": "^8.11.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "serverless-dotenv-plugin": "^6.0.0"
+  },
+  "devDependencies": {
+    "serverless-offline": "^13.3.0"
+  }
+}

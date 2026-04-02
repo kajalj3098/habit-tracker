@@ -1,0 +1,80 @@
+service: habit-tracker-api
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  environment:
+    DATABASE_URL: ${env:DATABASE_URL}
+    JWT_SECRET: ${env:JWT_SECRET}
+  lambdaHashingVersion: 20201221
+
+functions:
+  signup:
+    handler: src/handlers/auth.signup
+    events:
+      - http:
+          path: /api/auth/signup
+          method: post
+          cors: true
+
+  login:
+    handler: src/handlers/auth.login
+    events:
+      - http:
+          path: /api/auth/login
+          method: post
+          cors: true
+
+  logout:
+    handler: src/handlers/auth.logout
+    events:
+      - http:
+          path: /api/auth/logout
+          method: post
+          cors: true
+
+  me:
+    handler: src/handlers/auth.me
+    events:
+      - http:
+          path: /api/auth/me
+          method: get
+          cors: true
+
+  getHabits:
+    handler: src/handlers/habits.getHabits
+    events:
+      - http:
+          path: /api/habits
+          method: get
+          cors: true
+
+  createHabit:
+    handler: src/handlers/habits.createHabit
+    events:
+      - http:
+          path: /api/habits
+          method: post
+          cors: true
+
+  deleteHabit:
+    handler: src/handlers/habits.deleteHabit
+    events:
+      - http:
+          path: /api/habits/{id}
+          method: delete
+          cors: true
+
+  toggleCompletion:
+    handler: src/handlers/habits.toggleCompletion
+    events:
+      - http:
+          path: /api/habits/{id}/toggle
+          method: post
+          cors: true
+
+plugins:
+  - serverless-dotenv-plugin
